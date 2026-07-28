@@ -1,0 +1,37 @@
+{
+  "_readme": "Example toolprint config. Generate one tuned to your machine with `toolprint init`; this file just shows the shape. Paths may start with ~ for your home directory. Docs: docs/ADAPTING.md.",
+
+  "dirs": [
+    { "name": "gobin",  "path": "~/go/bin",      "mode": "executables" },
+    { "name": "cargo",  "path": "~/.cargo/bin",  "mode": "executables" },
+    { "name": "userbin","path": "~/bin",         "mode": "executables" },
+    { "name": "opt",    "path": "/opt",          "mode": "entries"     },
+    { "name": "tools",  "path": "~/tools",       "mode": "entries"     },
+    { "name": "scripts","path": "~/bin/scripts", "mode": "scripts"     }
+  ],
+
+  "manual": [
+    "~/BurpSuitePro",
+    "~/Android/Sdk/platform-tools/adb"
+  ],
+
+  "packages": {
+    "rpm": true,
+    "dpkg": false,
+    "pacman": false,
+    "flatpak": true,
+    "pip": true,
+    "npm": true,
+    "localbin": true
+  },
+
+  "usage": {
+    "transcript_globs": ["~/.claude/projects/*/*.jsonl"],
+    "history_files": ["~/.bash_history", "~/.zsh_history"],
+    "gnome": true,
+    "atime": true,
+    "stoplist": ["myproject", "acme"]
+  },
+
+  "addr": "127.0.0.1:8750"
+}

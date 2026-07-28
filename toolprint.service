@@ -1,0 +1,26 @@
+[Unit]
+Description=toolprint (local tool inventory + user services dashboard)
+After=default.target
+
+# Install (user service, binds 127.0.0.1 only):
+#   cp toolprint.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now toolprint.service
+# Then open http://127.0.0.1:8750
+#
+# Edit WorkingDirectory below if you cloned somewhere other than ~/dev/toolprint.
+
+[Service]
+Type=simple
+WorkingDirectory=%h/dev/toolprint
+# Rebuild on start so `git pull` + restart deploys a new version. The leading '-'
+# means a failed build is ignored and the previous binary starts — so build
+# yourself before restarting rather than trusting this to report a failure.
+ExecStartPre=/bin/mkdir -p %h/.local/state/toolprint
+ExecStartPre=-/usr/bin/go build -o %h/.local/state/toolprint/toolprint-server ./cmd/toolprint
+ExecStart=%h/.local/state/toolprint/toolprint-server serve -addr 127.0.0.1:8750
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
